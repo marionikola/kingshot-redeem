@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<body>
+  <input placeholder="Player ID" maxlength="10">
+  <input placeholder="Kingdom" maxlength="10">
+  <input placeholder="Enter Gift Code" maxlength="20">
+  <div class="exchange_btn">Confirm</div>
+  <div class="message_modal" hidden>
+    <div class="modal_content">
+      <p class="msg"></p>
+      <div class="confirm_btn">Confirm</div>
+    </div>
+  </div>
+  <script>
+    window.submitCount = 0;
+    const inputs = document.querySelectorAll("input");
+    const modal = document.querySelector(".message_modal");
+    const message = document.querySelector(".msg");
+    document.querySelector(".exchange_btn").addEventListener("click", () => {
+      window.submitCount += 1;
+      if (!modal.hidden) message.textContent = "Previous result modal was not dismissed";
+      else if (!inputs[0].value) message.textContent = "Please enter your Player ID first";
+      else if (!inputs[1].value) message.textContent = "Please enter your kingdom code";
+      else if (!inputs[2].value) message.textContent = "Please enter your gift code";
+      else if (inputs[2].value === "Success123") message.textContent = "Redemption successful. Rewards will be sent to your mail.";
+      else if (inputs[2].value === "Used123") message.textContent = "This gift code has already been redeemed.";
+      else message.textContent = "Unexpected campaign response";
+      modal.hidden = false;
+    });
+    document.querySelector(".confirm_btn").addEventListener("click", () => {
+      modal.hidden = true;
+    });
+  </script>
+</body>
+</html>
