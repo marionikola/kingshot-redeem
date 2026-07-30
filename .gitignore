@@ -1,14 +1,82 @@
-.worktrees/
+# Local worktrees and agent metadata
+/.worktrees/
+/.claude/
+/.codex/
+
+# Python environments, caches, coverage, and build products
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
 .coverage
+.coverage.*
 htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Secrets and machine-local environment configuration
+.env
+.env.*
+!.env.example
+.envrc
+.direnv/
+.secrets/
+secrets/
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+
+# Local account, authentication, cookies, and browser state
+config/accounts.local.csv
+config/accounts.local.*
+config/accounts.*.local.csv
+playwright/.auth/
+.playwright/.auth/
+cookies*.json
+storage-state*.json
+storage_state*.json
+browser-state*.json
+session-state*.json
+
+# Generated reports, browser artifacts, logs, and local databases
 .playwright-cli/
 .playwright-mcp/
-output/*
-!output/.gitkeep
-config/accounts.local.csv
 playwright-report/
 test-results/
+blob-report/
+/output/**
+!/output/.gitkeep
+/hasil_redeem*.json
+*.har
+trace.zip
+*.webm
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Unsupported local experiment drafts retained outside the active package
+/scripts/
+/test_auto_after_login.py
+/docs/auto_after_login_how_to.md
+
+# Editor and operating-system metadata
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
