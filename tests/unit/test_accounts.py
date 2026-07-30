@@ -43,4 +43,4 @@ def test_load_accounts_rejects_invalid_kingdom(tmp_path: Path, kingdom: str):
 
 
 def test_mask_player_id_leaves_only_last_four_digits_visible():
-    assert mask_player_id("123456789") == "*****0087"
+    assert mask_player_id("123456789") == "*****6789"

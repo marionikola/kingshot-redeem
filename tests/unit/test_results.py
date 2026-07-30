@@ -21,7 +21,7 @@ def test_report_masks_player_id_and_preserves_code_case(tmp_path: Path):
     payload = json.loads(report_path.read_text(encoding="utf-8"))
 
     assert report_path.name == "redeem-20260730-120100.json"
-    assert payload["results"][0]["player_id"] == "*****0087"
+    assert payload["results"][0]["player_id"] == "*****6789"
     assert payload["results"][0]["gift_code"] == "847QgrmKx"
     assert payload["results"][0]["status"] == "SUCCESS"
 
