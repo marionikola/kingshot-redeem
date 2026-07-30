@@ -14,6 +14,13 @@ DEFAULT_CODE_PATH = Path("data/gift_codes.csv")
 DEFAULT_OUTPUT_PATH = Path("output")
 
 
+def _positive_int(value: str) -> int:
+    parsed = int(value)
+    if parsed < 1:
+        raise argparse.ArgumentTypeError("must be greater than zero")
+    return parsed
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="kingshot")
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -31,7 +38,7 @@ def build_parser() -> argparse.ArgumentParser:
     redeem.add_argument("--code-file", type=Path, default=DEFAULT_CODE_PATH)
     redeem.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_PATH)
     redeem.add_argument("--kingdom")
-    redeem.add_argument("--limit", type=int, default=None)
+    redeem.add_argument("--limit", type=_positive_int, default=None)
     redeem.add_argument("--headless", action="store_true")
     mode = redeem.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", dest="execute", action="store_false")
@@ -87,6 +94,8 @@ def _run(args: argparse.Namespace) -> int:
     accounts = load_accounts(args.account_file)
     account = resolve_kingdom(accounts[0], args.kingdom)
     codes = select_codes(checks)
+    if not codes:
+        raise ValueError("Tidak ada gift code aktif yang dapat diproses.")
 
     if args.command == "manual-assist":
         for label, value in manual_steps(account, codes):

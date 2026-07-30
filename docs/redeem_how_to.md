@@ -43,6 +43,8 @@ uv run kingshot redeem --execute --limit 1
 
 Gunakan `--limit 1` pada eksekusi pertama. CLI menampilkan label akun, Player ID yang dimasking, dan exact selected code. Eksekusi hanya berjalan setelah operator mengetik `EXECUTE`. Mode execute menolak `--headless` agar operator dapat memverifikasi browser.
 
+Nilai `--limit` harus lebih besar dari nol. Jika tidak ada kode aktif setelah filtering, CLI berhenti sebelum browser dibuka.
+
 Setiap kode diproses berurutan:
 
 ```text

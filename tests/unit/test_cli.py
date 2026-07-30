@@ -17,6 +17,12 @@ def test_redeem_defaults_to_dry_run():
     assert args.execute is False
 
 
+@pytest.mark.parametrize("value", ["0", "-1"])
+def test_redeem_rejects_non_positive_limit(value: str):
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["redeem", "--limit", value])
+
+
 def test_manual_steps_include_player_id_kingdom_then_exact_codes():
     account = Account(name="primary", player_id="123456789", kingdom="1234")
 
@@ -81,3 +87,37 @@ def test_main_aborts_before_browser_when_kingdom_is_empty(
     assert exit_code == 2
     assert "Kingdom kosong" in capsys.readouterr().err
     assert not output_dir.exists()
+
+
+def test_main_aborts_before_browser_when_no_active_codes(
+    tmp_path, monkeypatch, capsys
+):
+    account_file = tmp_path / "accounts.csv"
+    account_file.write_text(
+        "name,player_id,kingdom\nprimary,123456789,1234\n", encoding="utf-8"
+    )
+    code_file = tmp_path / "codes.csv"
+    code_file.write_text(
+        "gift_code,enabled\nDisabled123,false\n", encoding="utf-8"
+    )
+
+    def fail_if_browser_starts(*args, **kwargs):
+        raise AssertionError("browser must not start without active codes")
+
+    monkeypatch.setattr("kingshot_redeemer.cli.run_browser", fail_if_browser_starts)
+
+    exit_code = main(
+        [
+            "redeem",
+            "--account-file",
+            str(account_file),
+            "--code-file",
+            str(code_file),
+            "--output-dir",
+            str(tmp_path / "output"),
+            "--headless",
+        ]
+    )
+
+    assert exit_code == 2
+    assert "Tidak ada gift code aktif" in capsys.readouterr().err
