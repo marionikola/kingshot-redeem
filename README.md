@@ -1,62 +1,100 @@
 # Kingshot Redeemer
 
-Safe browser-assisted gift-code helper for the official Kingshot Gift Code Center.
+Kingshot Redeemer adalah CLI Python untuk membantu penukaran gift code melalui
+halaman resmi Kingshot Gift Code Center. Aplikasi menggunakan browser Chromium
+melalui Playwright, memproses satu akun secara berurutan, dan menjadikan
+`dry-run` sebagai mode default.
 
-## Safety boundaries
+## Batas Keamanan
 
-- Uses the official browser form only.
-- Requires Player ID and Kingdom.
-- Preserves case-sensitive gift codes.
-- Defaults to dry-run and never clicks Confirm unless `--execute` is supplied and confirmed.
-- Stops on unknown, validation, rate-limit, or browser failures.
-- Does not call private APIs, reproduce signatures, rotate proxies, or bypass anti-bot controls.
+- Hanya membuka `https://ks-giftcode.centurygame.com/` secara default.
+- Tidak memanggil API privat, membuat signature, memutar proxy, meniru TLS,
+  melewati CAPTCHA, atau menghindari sistem anti-bot.
+- Mode `dry-run` mengisi dan memvalidasi form tanpa menekan tombol Confirm.
+- Mode `execute` wajib menggunakan browser terlihat dan konfirmasi terminal
+  `EXECUTE`.
+- Player ID, Kingdom, report, browser state, screenshot, trace, log, dan
+  artefak Playwright hanya boleh berada di lokal.
 
-## Setup
+Kode aplikasi dan test memang menggunakan dependency Playwright. Repository
+publik tidak menyimpan output Playwright, authentication state, browser
+profile, maupun hasil redeem lokal.
+
+## Persyaratan
+
+- Python 3.12 atau lebih baru.
+- `uv` untuk environment dan dependency management.
+- Chromium yang diinstal secara eksplisit melalui Playwright.
+- `pbcopy` pada macOS jika menggunakan `manual-assist`.
+
+## Instalasi
 
 ```bash
+git clone https://github.com/marionikola/kingshot-redeem.git
+cd kingshot-redeem
 uv sync --group dev
 uv run playwright install chromium
 cp config/accounts.example.csv config/accounts.local.csv
 ```
 
-Edit `config/accounts.local.csv` locally. It is ignored by Git.
+Edit `config/accounts.local.csv` hanya di mesin lokal:
 
-## Validate codes
+```csv
+name,player_id,kingdom
+primary,123456789,1234
+```
+
+Nilai contoh bersifat fiktif. File lokal tersebut sudah dilindungi oleh
+`.gitignore` dan tidak boleh dipaksa masuk dengan `git add -f`.
+
+## Mulai Menggunakan
+
+Validasi seluruh gift code:
 
 ```bash
 uv run kingshot validate-codes
 ```
 
-The first 10 rows in `data/gift_codes.csv` are the latest researched candidates as of 2026-07-30. Uncorroborated or expired entries remain disabled for audit history. `Kingshot888` and `VIP777` are the corroborated non-expired defaults.
-
-## Dry-run one code
+Uji satu kode tanpa submit:
 
 ```bash
 uv run kingshot redeem --dry-run --limit 1
 ```
 
-Dry-run fills the official form but does not click the main Confirm button.
-
-## Execute one code
+Setelah akun, Kingdom, dan kode yang tampil sudah benar, jalankan satu kode:
 
 ```bash
 uv run kingshot redeem --execute --limit 1
 ```
 
-Execution requires typing `EXECUTE` in the terminal. Execute mode always uses a headed browser. Use it only after verifying the displayed account and exact selected code.
+Eksekusi baru berjalan setelah operator mengetik `EXECUTE`. Gunakan
+`--limit 1` untuk percobaan pertama.
 
-## Manual assist
+Untuk alur clipboard manual pada macOS:
 
 ```bash
 uv run kingshot manual-assist
 ```
 
-## Documentation
+## Gift Code
 
-- `docs/redeem_how_to.md` documents dry-run and execution safeguards.
-- `docs/manual_assist_how_to.md` documents the clipboard-assisted workflow.
-- `docs/superpowers/specs/2026-07-30-kingshot-redeemer-clean-architecture-design.md` records architecture and development direction.
+Sumber utama adalah `data/gift_codes.csv`. Casing dipertahankan persis;
+baris invalid, duplicate, disabled, atau expired tidak dipilih. Daftar saat
+ini memuat hasil riset per 2026-07-30. Ketersediaan kode tetap ditentukan oleh
+respons resmi Kingshot.
 
-## Legacy
+## Dokumentasi
 
-Unsupported historical scripts and reports are retained under `legacy/`.
+- `docs/USAGE.md`: instalasi, konfigurasi, opsi CLI, dan troubleshooting.
+- `docs/redeem_how_to.md`: prosedur aman dry-run dan execute.
+- `docs/manual_assist_how_to.md`: prosedur clipboard manual.
+- `SECURITY.md`: kebijakan data lokal dan pemeriksaan sebelum push.
+
+## Pengujian
+
+```bash
+uv run pytest -q
+```
+
+Test integrasi memakai fixture HTML lokal dan tidak melakukan redeem ke akun
+nyata.

@@ -101,6 +101,10 @@ trace.zip
 *.sqlite3
 *.db
 screenshots/
+screenshot*.png
+screenshot*.jpg
+screenshot*.jpeg
+screenshot*.webp
 traces/
 downloads/
 
@@ -117,6 +121,12 @@ downloads/
 /scripts/
 /test_auto_after_login.py
 /docs/auto_after_login_how_to.md
+
+# Local-only history, agent plans, and superseded data
+/legacy/
+/docs/superpowers/
+/gift/
+*.bundle
 
 # Editor and operating-system metadata
 .DS_Store
