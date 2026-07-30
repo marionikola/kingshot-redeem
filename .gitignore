@@ -1,1 +1,14 @@
 .worktrees/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.playwright-cli/
+.playwright-mcp/
+output/*
+!output/.gitkeep
+config/accounts.local.csv
+playwright-report/
+test-results/

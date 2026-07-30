@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kingshot-redeemer"
+version = "0.1.0"
+description = "Safe browser-assisted Kingshot gift-code helper"
+requires-python = ">=3.12"
+dependencies = [
+  "playwright>=1.54,<2",
+]
+
+[project.scripts]
+kingshot = "kingshot_redeemer.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-cov>=6.2,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kingshot_redeemer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
