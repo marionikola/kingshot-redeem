@@ -23,22 +23,48 @@ dist/
 .env
 .env.*
 !.env.example
+*.env
+*.env.*
+!*.env.example
 .envrc
 .direnv/
 .secrets/
 secrets/
+*.secret
+*.secrets
+*.token
+*.credentials
 credentials*.json
+auth*.json
+oauth*.json
+token*.json
+client_secret*.json
 service-account*.json
 *.pem
 *.key
+*.ppk
 *.p12
 *.pfx
 *.jks
 *.keystore
+*.kdbx
+*.age
 id_rsa*
 id_ed25519*
+.netrc
 .npmrc
 .pypirc
+
+# Repository-local cloud, cluster, and infrastructure credentials
+.aws/
+.azure/
+.config/gcloud/
+.docker/config.json
+.kube/config
+.terraform/
+*.tfstate
+*.tfstate.*
+.pulumi/
 
 # Local account, authentication, cookies, and browser state
 config/accounts.local.csv
@@ -46,11 +72,17 @@ config/accounts.local.*
 config/accounts.*.local.csv
 playwright/.auth/
 .playwright/.auth/
+.auth/
 cookies*.json
 storage-state*.json
 storage_state*.json
+auth-state*.json
 browser-state*.json
 session-state*.json
+user-data-dir/
+browser-profile/
+chrome-profile/
+firefox-profile/
 
 # Generated reports, browser artifacts, logs, and local databases
 .playwright-cli/
@@ -68,6 +100,18 @@ trace.zip
 *.sqlite
 *.sqlite3
 *.db
+screenshots/
+traces/
+downloads/
+
+# Backups and interactive shell history can preserve deleted secrets
+*.bak
+*.backup
+*.orig
+*.tmp
+.bash_history
+.zsh_history
+.python_history
 
 # Unsupported local experiment drafts retained outside the active package
 /scripts/
